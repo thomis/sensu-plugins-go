@@ -6,6 +6,7 @@ jobs:
   linux:
     name: Release for Linux
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     # Build inside a glibc 2.28 image (RHEL 8 family, same as Rocky Linux 8 /
     # Fargate target). The pure-Go plugins are built static (CGO disabled), but
     # the Oracle plugins require CGO and link dynamically against the build host
@@ -73,6 +74,7 @@ jobs:
   macOS:
     name: Release for macOS (ARM)
     runs-on: macos-latest
+    timeout-minutes: 30
     env:
       ORACLE_HOME: /opt/oracle/instantclient_23_3
       DYLD_LIBRARY_PATH: /opt/oracle/instantclient_23_3
