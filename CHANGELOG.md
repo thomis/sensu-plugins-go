@@ -5,6 +5,12 @@ All notable changes will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.75.0] - 2026-11-28
+
+### Changed
+
+- Update dependencies
+
 ## [2.74.0] - 2026-11-10
 
 ### Changed
