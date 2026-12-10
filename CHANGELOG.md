@@ -5,6 +5,12 @@ All notable changes will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.76.0] - 2026-12-10
+
+### Changed
+
+- Update dependencies (go 1.27.5)
+
 ## [2.75.0] - 2026-11-28
 
 ### Changed
