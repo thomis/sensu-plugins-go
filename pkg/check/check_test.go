@@ -63,5 +63,5 @@ func TestEror(t *testing.T) {
 	check.ExitFn = fakeExit
 
 	check.Error(fmt.Errorf("whatever"))
-	assert.Equal(t, 3, value)
+	assert.Equal(t, 2, value)
 }

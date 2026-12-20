@@ -41,7 +41,11 @@ func (c CheckStruct) Critical(output string) {
 	c.ExitFn(2)
 }
 
+// Error reports that the check could not do its work: no connection, a
+// timeout, an argument that makes no sense. That is critical (exit 2), not
+// unknown: a service that refuses the connection is down, and a check that
+// cannot run wants attention just as much.
 func (c CheckStruct) Error(err error) {
 	fmt.Println(c.Name, "ERROR:", err)
-	c.ExitFn(3)
+	c.ExitFn(2)
 }

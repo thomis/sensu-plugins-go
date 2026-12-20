@@ -5,6 +5,12 @@ All notable changes will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.77.0] - 2026-12-20
+
+### Changed
+
+- A check that cannot do its work (connection refused, timeout, error) exits with 2 (critical) instead of 3 (unknown): a service that is down is critical. The output still starts with `ERROR:`
+
 ## [2.76.0] - 2026-12-10
 
 ### Changed
