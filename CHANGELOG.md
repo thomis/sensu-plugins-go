@@ -5,6 +5,12 @@ All notable changes will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.78.0] - 2027-01-01
+
+### Added
+
+- check-chrony: asks chrony whether the system clock is synchronised, alerts when the last update from the time source is too old (warning after 1 hour, critical after 2 hours) and optionally when the clock is too far off
+
 ## [2.77.0] - 2026-12-20
 
 ### Changed

@@ -29,6 +29,7 @@ The thomis/sensu-plugins-go repository has been decoupled from its upstream and 
 | | check-memory | Monitor memory usage and swap utilization | [README](cmd/check-memory/README.md) |
 | | check-process | Verify processes are running with configurable thresholds | [README](cmd/check-process/README.md) |
 | | check-uptime | Monitor system uptime | [README](cmd/check-uptime/README.md) |
+| | check-chrony | Check that chrony keeps the system clock synchronised | [README](cmd/check-chrony/README.md) |
 | **Network & Connectivity** | check-ping | ICMP ping check with packet loss and latency monitoring | [README](cmd/check-ping/README.md) |
 | | check-http | HTTP/HTTPS endpoint monitoring with response validation | [README](cmd/check-http/README.md) |
 | | check-http-json | JSON API monitoring with response parsing and validation | [README](cmd/check-http-json/README.md) |
