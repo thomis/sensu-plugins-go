@@ -52,8 +52,8 @@ check-oracle-query [OPTIONS]
 
 ### Options
 
-- `-u, --username` - Oracle username
-- `-p, --password` - Oracle password
+- `-u, --username` - Oracle username (or `$ORACLE_USERNAME`)
+- `-p, --password` - Oracle password (or `$ORACLE_PASSWORD`)
 - `-d, --database` - Database name (TNS name or connection string)
 - `-q, --query` - Inline query returning two values: status and message
 - `--query-file` - File containing the query (alternative to `-q`)
@@ -127,6 +127,24 @@ Development,devuser/devpass@DEVDB
 ```
 
 The same query is executed against each connection.
+
+## Credentials from the Environment
+
+`--username` and `--password` can be left out: the check then reads `ORACLE_USERNAME`
+and `ORACLE_PASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export ORACLE_USERNAME=monitor ORACLE_PASSWORD=secret
+check-oracle-query -d ORCL -q "select status, message from monitor_view"
+```
+
+The variables apply to a single connection (`-u`, `-p`, `-d`), not to the
+connections of a `--file`.
 
 ## Exit Codes
 

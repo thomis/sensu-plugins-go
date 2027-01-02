@@ -10,7 +10,7 @@ configured thresholds.
 - **Min/Max Thresholds**: Warning and critical thresholds support both a lower
   bound (too few processes) and an optional upper bound (too many)
 - **Perfdata Output**: Emits `mysql_processes` performance data
-- **Environment Defaults**: User and password default to `MYSQL_USER` / `MYSQL_PASSWORD`
+- **Credentials from the Environment**: User and password can come from `MYSQL_USER` / `MYSQL_PASSWORD`
 
 ## Usage
 
@@ -22,8 +22,8 @@ check-mysql-processes -w <min[:max]> -c <min[:max]> [OPTIONS]
 
 - `-h, --host` - MySQL host to connect to (default: `localhost`)
 - `-P, --port` - MySQL TCP port (default: `3306`)
-- `-u, --user` - MySQL user (default: `$MYSQL_USER`)
-- `-p, --password` - MySQL user password (default: `$MYSQL_PASSWORD`)
+- `-u, --user` - MySQL user (or `$MYSQL_USER`)
+- `-p, --password` - MySQL user password (or `$MYSQL_PASSWORD`)
 - `-w, --warning` - Warning threshold as `min:max` (max is optional)
 - `-c, --critical` - Critical threshold as `min:max` (max is optional)
 
@@ -51,6 +51,21 @@ check-mysql-processes -u monitor -p secret -w 5:200 -c 1:300
 
 # Remote server
 check-mysql-processes -h db.example.com -u monitor -p secret -w 0:200 -c 0:300
+```
+
+## Credentials from the Environment
+
+`--user` and `--password` can be left out: the check then reads `MYSQL_USER`
+and `MYSQL_PASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export MYSQL_USER=monitor MYSQL_PASSWORD=secret
+check-mysql-processes -w 200 -c 300
 ```
 
 ## Exit Codes

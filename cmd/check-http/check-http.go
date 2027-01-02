@@ -33,12 +33,14 @@ func main() {
 	c := check.New("CheckHTTP")
 	c.Option.StringVarP(&input.Url, "url", "u", "http://localhost/", "URL")
 	c.Option.IntVarP(&input.Timeout, "timeout", "t", 15, "TIMEOUT")
-	c.Option.StringVarP(&input.Username, "username", "", "", "Username for basic authentication")
-	c.Option.StringVarP(&input.Password, "password", "", "", "Password for basic authentication")
+	c.Option.StringVarP(&input.Username, "username", "", "", "Username for basic authentication (or $HTTP_USERNAME)")
+	c.Option.StringVarP(&input.Password, "password", "", "", "Password for basic authentication (or $HTTP_PASSWORD)")
 	c.Option.BoolVarP(&input.Insecure, "insecure", "k", false, "INSECURE (skips peer certificate validation)")
 	c.Option.StringVarP(&input.Pattern, "pattern", "p", "", "PATTERN (regular expression the response body must match, critical if not found)")
 
 	c.Init()
+	c.Env("username", &input.Username, "HTTP_USERNAME")
+	c.Env("password", &input.Password, "HTTP_PASSWORD")
 
 	pattern, err := compilePattern(input.Pattern)
 	if err != nil {

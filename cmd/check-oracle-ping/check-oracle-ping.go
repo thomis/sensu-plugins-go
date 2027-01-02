@@ -31,12 +31,14 @@ func main() {
 
 	c := check.New("check-oracle-ping")
 	c.Option.SortFlags = false
-	c.Option.StringVarP(&username, "username", "u", "", "Oracle username")
-	c.Option.StringVarP(&password, "password", "p", "", "Oracle password")
+	c.Option.StringVarP(&username, "username", "u", "", "Oracle username (or $ORACLE_USERNAME)")
+	c.Option.StringVarP(&password, "password", "p", "", "Oracle password (or $ORACLE_PASSWORD)")
 	c.Option.StringVarP(&database, "database", "d", "", "Database name")
 	c.Option.StringVarP(&file, "file", "f", "", "File with connection strings to check. Line format: label,username/password@database")
 	c.Option.DurationVarP(&timeout, "timeout", "T", 30*time.Second, "Timeout")
 	c.Init()
+	c.Env("username", &username, "ORACLE_USERNAME")
+	c.Env("password", &password, "ORACLE_PASSWORD")
 
 	if len(file) > 0 {
 		response, err = filePing(oracle.FileParams{File: file, Timeout: timeout}, singlePing)

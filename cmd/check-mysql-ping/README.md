@@ -9,7 +9,7 @@ and accepting queries.
 - **Connectivity Check**: Verify a MySQL server is reachable and accepting connections
 - **Version Reporting**: Reports the MySQL server version on success
 - **Credential Validation**: Confirms the supplied user/password can authenticate
-- **Environment Defaults**: User and password default to `MYSQL_USER` / `MYSQL_PASSWORD`
+- **Credentials from the Environment**: User and password can come from `MYSQL_USER` / `MYSQL_PASSWORD`
 
 ## Usage
 
@@ -21,8 +21,8 @@ check-mysql-ping [OPTIONS]
 
 - `-h, --host` - MySQL host to connect to (default: `localhost`)
 - `-P, --port` - MySQL TCP port (default: `3306`)
-- `-u, --user` - MySQL user (default: `$MYSQL_USER`)
-- `-p, --password` - MySQL user password (default: `$MYSQL_PASSWORD`)
+- `-u, --user` - MySQL user (or `$MYSQL_USER`)
+- `-p, --password` - MySQL user password (or `$MYSQL_PASSWORD`)
 - `-d, --database` - MySQL database (default: `mysql`)
 
 ## Examples
@@ -35,6 +35,21 @@ check-mysql-ping -u monitor -p secret
 check-mysql-ping -h db.example.com -P 3307 -u monitor -p secret -d appdb
 
 # Use credentials from the environment
+export MYSQL_USER=monitor MYSQL_PASSWORD=secret
+check-mysql-ping -h db.example.com
+```
+
+## Credentials from the Environment
+
+`--user` and `--password` can be left out: the check then reads `MYSQL_USER`
+and `MYSQL_PASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
 export MYSQL_USER=monitor MYSQL_PASSWORD=secret
 check-mysql-ping -h db.example.com
 ```

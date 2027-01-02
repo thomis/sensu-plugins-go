@@ -24,8 +24,8 @@ check-http-json [OPTIONS]
 
 - `-u, --url` - URL to check (default: "http://localhost/")
 - `-t, --timeout` - Request timeout (default: 15s)
-- `--username` - Username for basic authentication
-- `--password` - Password for basic authentication
+- `--username` - Username for basic authentication (or `$HTTP_USERNAME`)
+- `--password` - Password for basic authentication (or `$HTTP_PASSWORD`)
 - `-k, --insecure` - Skip SSL certificate verification (default: false)
 - `-m, --method` - HTTP method (GET, POST, PUT, DELETE, PATCH, etc.) (default: "GET")
 - `-b, --body` - JSON body string to send with request
@@ -75,6 +75,21 @@ check-http-json -u https://api.example.com/items/456 \
 # Check with custom timeout
 check-http-json -u https://slow-api.example.com/report \
   -t 30s
+```
+
+## Credentials from the Environment
+
+`--username` and `--password` can be left out: the check then reads `HTTP_USERNAME`
+and `HTTP_PASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export HTTP_USERNAME=monitor HTTP_PASSWORD=secret
+check-http-json -u https://api.example.com/status
 ```
 
 ## Exit Codes

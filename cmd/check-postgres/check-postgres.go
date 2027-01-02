@@ -18,10 +18,12 @@ func main() {
 	c := check.New("CheckPostgres")
 	c.Option.StringVarP(&connection.Host, "host", "h", "localhost", "HOST")
 	c.Option.IntVarP(&connection.Port, "port", "P", 5432, "PORT")
-	c.Option.StringVarP(&connection.User, "user", "u", "", "USER")
-	c.Option.StringVarP(&connection.Password, "password", "p", "", "PASSWORD")
+	c.Option.StringVarP(&connection.User, "user", "u", "", "USER (or $PGUSER)")
+	c.Option.StringVarP(&connection.Password, "password", "p", "", "PASSWORD (or $PGPASSWORD)")
 	c.Option.StringVarP(&connection.Database, "database", "d", "test", "DATABASE")
 	c.Init()
+	c.Env("user", &connection.User, "PGUSER")
+	c.Env("password", &connection.Password, "PGPASSWORD")
 
 	version, err := selectVersion(connection)
 	if err != nil {

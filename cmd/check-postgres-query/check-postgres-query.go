@@ -24,13 +24,15 @@ func main() {
 	c.Option.SortFlags = false
 	c.Option.StringVarP(&connection.Host, "host", "h", "localhost", "Host")
 	c.Option.IntVarP(&connection.Port, "port", "P", 5432, "Port")
-	c.Option.StringVarP(&connection.User, "user", "u", "", "User")
-	c.Option.StringVarP(&connection.Password, "password", "p", "", "Password")
+	c.Option.StringVarP(&connection.User, "user", "u", "", "User (or $PGUSER)")
+	c.Option.StringVarP(&connection.Password, "password", "p", "", "Password (or $PGPASSWORD)")
 	c.Option.StringVarP(&connection.Database, "database", "d", "test", "Database")
 	c.Option.StringVarP(&query, "query", "q", "", "Inline query returning two values: status (ok|warn|warning|error) and message")
 	c.Option.StringVar(&queryFile, "query-file", "", "File containing the query (alternative to -q)")
 	c.Option.DurationVarP(&timeout, "timeout", "T", 30*time.Second, "Timeout")
 	c.Init()
+	c.Env("user", &connection.User, "PGUSER")
+	c.Env("password", &connection.Password, "PGPASSWORD")
 
 	// Resolving the query text is a configuration concern; failures here are
 	// usage errors (exit 3) rather than a database problem.

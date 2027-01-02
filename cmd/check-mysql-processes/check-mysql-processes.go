@@ -3,7 +3,6 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	"os"
 	"strconv"
 	"strings"
 
@@ -87,11 +86,13 @@ func (s *session) handleArguments() {
 	s.Check = check.New("CheckMySQLProceses")
 	s.Check.Option.StringVarP(&s.Connection.Host, "host", "h", "localhost", "MySQL host to connect to")
 	s.Check.Option.IntVarP(&s.Connection.Port, "port", "P", 3306, "MySQL tcp port to connect to")
-	s.Check.Option.StringVarP(&s.Connection.User, "user", "u", os.Getenv("MYSQL_USER"), "MySQL User")
-	s.Check.Option.StringVarP(&s.Connection.Password, "password", "p", os.Getenv("MYSQL_PASSWORD"), "MySQL user password")
+	s.Check.Option.StringVarP(&s.Connection.User, "user", "u", "", "MySQL User (or $MYSQL_USER)")
+	s.Check.Option.StringVarP(&s.Connection.Password, "password", "p", "", "MySQL user password (or $MYSQL_PASSWORD)")
 	s.Check.Option.StringVarP(&s.Critical, "critical", "c", "", "Critical min:max threshold, max is optional")
 	s.Check.Option.StringVarP(&s.Warning, "warning", "w", "", "Warning min:max threshold, max is optional")
 	s.Check.Init()
+	s.Check.Env("user", &s.Connection.User, "MYSQL_USER")
+	s.Check.Env("password", &s.Connection.Password, "MYSQL_PASSWORD")
 }
 
 func (s *session) report() {

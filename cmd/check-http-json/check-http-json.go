@@ -35,8 +35,8 @@ func main() {
 	c.Option.SortFlags = false
 	c.Option.StringVarP(&request.url, "url", "u", "http://localhost/", "URL")
 	c.Option.DurationVarP(&request.timeout, "timeout", "t", 15*time.Second, "Timeout")
-	c.Option.StringVarP(&request.username, "username", "", "", "Username for basic authentication")
-	c.Option.StringVarP(&request.password, "password", "", "", "Password for basic authentication")
+	c.Option.StringVarP(&request.username, "username", "", "", "Username for basic authentication (or $HTTP_USERNAME)")
+	c.Option.StringVarP(&request.password, "password", "", "", "Password for basic authentication (or $HTTP_PASSWORD)")
 	c.Option.BoolVarP(&request.insecure, "insecure", "k", false, "INSECURE (skips peer certificate validation)")
 	c.Option.StringVarP(&request.method, "method", "m", "GET", "HTTP methods such as GET, POST, PUT, DELETE, PATCH etc.")
 	c.Option.StringVarP(&request.body, "body", "b", "", "Body string to pass with request")
@@ -45,6 +45,8 @@ func main() {
 	c.Option.BoolVarP(&request.noProxy, "no-proxy", "", false, "Do not use http proxy (also not from environment)")
 	c.Option.IntVarP(&request.code, "code", "c", 200, "Expected response code")
 	c.Init()
+	c.Env("username", &request.username, "HTTP_USERNAME")
+	c.Env("password", &request.password, "HTTP_PASSWORD")
 
 	status, response, err := send(&request)
 	if err != nil {

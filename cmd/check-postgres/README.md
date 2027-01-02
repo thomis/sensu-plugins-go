@@ -21,8 +21,8 @@ check-postgres [OPTIONS]
 
 - `-h, --host` - Host (default: `localhost`)
 - `-P, --port` - Port (default: `5432`)
-- `-u, --user` - User
-- `-p, --password` - Password
+- `-u, --user` - User (or `$PGUSER`)
+- `-p, --password` - Password (or `$PGPASSWORD`)
 - `-d, --database` - Database (default: `test`)
 
 ## Examples
@@ -36,6 +36,21 @@ check-postgres -h db.example.com -P 5433 -u monitor -p monitorpass -d appdb
 
 # Use defaults (localhost:5432, database "test")
 check-postgres -u postgres -p secret
+```
+
+## Credentials from the Environment
+
+`--user` and `--password` can be left out: the check then reads `PGUSER`
+and `PGPASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export PGUSER=monitor PGPASSWORD=secret
+check-postgres -d appdb
 ```
 
 ## Exit Codes

@@ -5,6 +5,16 @@ All notable changes will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [2.79.0] - 2027-01-02
+
+### Added
+
+- Credentials from the environment, so that a password no longer has to be an argument (where every user of the machine can read it while the check runs): when `--user`/`--username` or `--password` is not given, the check reads `PGUSER`/`PGPASSWORD` (check-postgres, check-postgres-query), `ORACLE_USERNAME`/`ORACLE_PASSWORD` (check-oracle-ping, check-oracle-query, check-oracle-validity; single connection, not `--file`), `HTTP_USERNAME`/`HTTP_PASSWORD` (check-http, check-http-json) or `RABBITMQ_USER`/`RABBITMQ_PASSWORD` (check-rabbitmq). An option on the command line always wins; checks that pass their credentials as options work as before
+
+### Changed
+
+- check-mysql-ping, check-mysql-processes: `MYSQL_USER` and `MYSQL_PASSWORD` are read after the options instead of being their default, so `--help` no longer prints the password from the environment. What they do is unchanged
+
 ## [2.78.0] - 2027-01-01
 
 ### Added

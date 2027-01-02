@@ -40,8 +40,8 @@ check-postgres-query [OPTIONS]
 
 - `-h, --host` - Host (default: `localhost`)
 - `-P, --port` - Port (default: `5432`)
-- `-u, --user` - User
-- `-p, --password` - Password
+- `-u, --user` - User (or `$PGUSER`)
+- `-p, --password` - Password (or `$PGPASSWORD`)
 - `-d, --database` - Database (default: `test`)
 - `-q, --query` - Inline query returning two values: status and message
 - `--query-file` - File containing the query (alternative to `-q`)
@@ -86,6 +86,21 @@ select case when count(*) > 100 then 'error'
             else 'ok' end,
        'active connections: ' || count(*)
 from pg_stat_activity;
+```
+
+## Credentials from the Environment
+
+`--user` and `--password` can be left out: the check then reads `PGUSER`
+and `PGPASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export PGUSER=monitor PGPASSWORD=secret
+check-postgres-query -d appdb -q "select * from monitor.check_orders()"
 ```
 
 ## Exit Codes

@@ -57,6 +57,37 @@ The thomis/sensu-plugins-go repository has been decoupled from its upstream and 
 | | handler-hubot | Send notifications to Hubot | [README](cmd/handler-hubot/README.md) |
 | | handler-delete | Clean up stale check results | [README](cmd/handler-delete/README.md) |
 
+## Credentials from the Environment
+
+A password given as an argument can be read by every user of the machine
+while the check runs (`ps`, `/proc/<pid>/cmdline`). The checks that log in
+somewhere therefore also take user and password from their environment,
+which other users cannot read:
+
+| Checks | User | Password |
+|--------|------|----------|
+| check-postgres, check-postgres-query | `PGUSER` | `PGPASSWORD` |
+| check-mysql-ping, check-mysql-processes | `MYSQL_USER` | `MYSQL_PASSWORD` |
+| check-oracle-ping, check-oracle-query, check-oracle-validity | `ORACLE_USERNAME` | `ORACLE_PASSWORD` |
+| check-http, check-http-json (basic authentication) | `HTTP_USERNAME` | `HTTP_PASSWORD` |
+| check-rabbitmq | `RABBITMQ_USER` | `RABBITMQ_PASSWORD` |
+
+A variable is used only when the option is not on the command line and the
+variable is set and not empty. An option on the command line always wins, so
+checks that pass `--user` and `--password` work as before.
+
+```bash
+# before: the password is in the process list
+check-postgres -u monitor -p secret -d appdb
+
+# now: nothing secret in the arguments
+PGUSER=monitor PGPASSWORD=secret check-postgres -d appdb
+```
+
+With a secret store that runs a command with secrets in its environment
+(the agent of the monitor app does this through `seal run`), the check needs
+no credentials in its command at all.
+
 ## Installation
 
 Download the latest release from the [Releases](https://github.com/thomis/sensu-plugins-go/releases) page. The archive contains all checks and handlers as separate executables in a `bin/` directory.

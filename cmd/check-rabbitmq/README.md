@@ -22,8 +22,8 @@ check-rabbitmq [OPTIONS]
 - `-h, --host` - Host (default: `localhost`)
 - `-P, --port` - Management API port (default: `15672`)
 - `-v, --vhost` - Virtual host, URL-encoded (default: `%2F`, i.e. `/`)
-- `-u, --user` - User (default: `guest`)
-- `-p, --password` - Password (default: `guest`)
+- `-u, --user` - User (default: `guest`; or `$RABBITMQ_USER`)
+- `-p, --password` - Password (default: `guest`; or `$RABBITMQ_PASSWORD`)
 - `-t, --timeout` - HTTP timeout in seconds (default: `10`)
 
 ## Examples
@@ -37,6 +37,21 @@ check-rabbitmq -h mq.example.com -u monitor -p secret -v my-vhost
 
 # The default vhost "/" must be URL-encoded as %2F
 check-rabbitmq -h mq.example.com -v %2F
+```
+
+## Credentials from the Environment
+
+`--user` and `--password` can be left out: the check then reads `RABBITMQ_USER`
+and `RABBITMQ_PASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export RABBITMQ_USER=monitor RABBITMQ_PASSWORD=secret
+check-rabbitmq -h mq.example.com
 ```
 
 ## Exit Codes

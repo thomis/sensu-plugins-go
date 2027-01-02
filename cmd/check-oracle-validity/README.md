@@ -20,8 +20,8 @@ check-oracle-validity [OPTIONS]
 
 ### Options
 
-- `-u, --username` - Oracle username
-- `-p, --password` - Oracle password
+- `-u, --username` - Oracle username (or `$ORACLE_USERNAME`)
+- `-p, --password` - Oracle password (or `$ORACLE_PASSWORD`)
 - `-d, --database` - Database name (TNS name or connection string)
 - `-f, --file` - File with connection strings to check (line format: label,username/password@database)
 - `-T, --timeout` - Query timeout (default: 30s)
@@ -62,6 +62,24 @@ Reporting,report_user/report_pass@PRODDB
 ETL Process,etl_user/etl_pass@//etl-host:1521/ETLDB
 Archive,archive_user/archive_pass@ARCHDB
 ```
+
+## Credentials from the Environment
+
+`--username` and `--password` can be left out: the check then reads `ORACLE_USERNAME`
+and `ORACLE_PASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export ORACLE_USERNAME=monitor ORACLE_PASSWORD=secret
+check-oracle-validity -d ORCL
+```
+
+The variables apply to a single connection (`-u`, `-p`, `-d`), not to the
+connections of a `--file`.
 
 ## Exit Codes
 

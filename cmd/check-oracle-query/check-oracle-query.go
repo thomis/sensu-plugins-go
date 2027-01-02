@@ -25,14 +25,16 @@ func main() {
 
 	c := check.New("check-oracle-query")
 	c.Option.SortFlags = false
-	c.Option.StringVarP(&username, "username", "u", "", "Oracle username")
-	c.Option.StringVarP(&password, "password", "p", "", "Oracle password")
+	c.Option.StringVarP(&username, "username", "u", "", "Oracle username (or $ORACLE_USERNAME)")
+	c.Option.StringVarP(&password, "password", "p", "", "Oracle password (or $ORACLE_PASSWORD)")
 	c.Option.StringVarP(&database, "database", "d", "", "Database name")
 	c.Option.StringVarP(&query, "query", "q", "", "Inline query returning two values: status (ok|warn|warning|error) and message")
 	c.Option.StringVar(&queryFile, "query-file", "", "File containing the query (alternative to -q)")
 	c.Option.StringVarP(&file, "file", "f", "", "File with connection strings for batch mode. Line format: label,username/password@database")
 	c.Option.DurationVarP(&timeout, "timeout", "T", 30*time.Second, "Timeout")
 	c.Init()
+	c.Env("username", &username, "ORACLE_USERNAME")
+	c.Env("password", &password, "ORACLE_PASSWORD")
 
 	// Resolving the query text is a configuration concern; failures here are
 	// usage errors (exit 3) rather than a database problem.

@@ -3,7 +3,6 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	"os"
 	"regexp"
 
 	_ "github.com/go-sql-driver/mysql"
@@ -19,10 +18,12 @@ func main() {
 	c := check.New("CheckMySQLPing")
 	c.Option.StringVarP(&connection.Host, "host", "h", "localhost", "MySQL host to connect to")
 	c.Option.IntVarP(&connection.Port, "port", "P", 3306, "MySQL tcp port to connect to")
-	c.Option.StringVarP(&connection.User, "user", "u", os.Getenv("MYSQL_USER"), "MySQL User")
-	c.Option.StringVarP(&connection.Password, "password", "p", os.Getenv("MYSQL_PASSWORD"), "MySQL user password")
+	c.Option.StringVarP(&connection.User, "user", "u", "", "MySQL User (or $MYSQL_USER)")
+	c.Option.StringVarP(&connection.Password, "password", "p", "", "MySQL user password (or $MYSQL_PASSWORD)")
 	c.Option.StringVarP(&connection.Database, "database", "d", "mysql", "MySQL database")
 	c.Init()
+	c.Env("user", &connection.User, "MYSQL_USER")
+	c.Env("password", &connection.Password, "MYSQL_PASSWORD")
 
 	version, err := selectVersion(connection)
 	if err != nil {

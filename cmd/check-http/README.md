@@ -22,8 +22,8 @@ check-http [OPTIONS]
 
 - `-u, --url` - URL to check (default: "http://localhost/")
 - `-t, --timeout` - Request timeout in seconds (default: 15)
-- `--username` - Username for basic authentication
-- `--password` - Password for basic authentication
+- `--username` - Username for basic authentication (or `$HTTP_USERNAME`)
+- `--password` - Password for basic authentication (or `$HTTP_PASSWORD`)
 - `-k, --insecure` - Skip SSL certificate verification (default: false)
 - `-p, --pattern` - Regular expression the response body must match (critical if not found)
 
@@ -53,6 +53,21 @@ check-http -u https://api.example.com/v1/status
 
 # Check that the page content still contains an expected text
 check-http -u https://example.com -p "COMING SOON"
+```
+
+## Credentials from the Environment
+
+`--username` and `--password` can be left out: the check then reads `HTTP_USERNAME`
+and `HTTP_PASSWORD` from its environment. An option given on the command line
+always wins, so existing checks keep working unchanged.
+
+Prefer the environment for the password. The arguments of a running command
+can be read by every user of the machine (`ps`, `/proc/<pid>/cmdline`); its
+environment cannot.
+
+```bash
+export HTTP_USERNAME=monitor HTTP_PASSWORD=secret
+check-http -u https://api.example.com/health
 ```
 
 ## Exit Codes

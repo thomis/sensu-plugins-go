@@ -33,10 +33,12 @@ func main() {
 	c.Option.StringVarP(&connection.Host, "host", "h", "localhost", "HOST")
 	c.Option.IntVarP(&connection.Port, "port", "P", 15672, "PORT")
 	c.Option.StringVarP(&connection.Vhost, "vhost", "v", "%2F", "VHOST")
-	c.Option.StringVarP(&connection.User, "user", "u", "guest", "USER")
-	c.Option.StringVarP(&connection.Password, "password", "p", "guest", "PASSWORD")
+	c.Option.StringVarP(&connection.User, "user", "u", "guest", "USER (or $RABBITMQ_USER)")
+	c.Option.StringVarP(&connection.Password, "password", "p", "guest", "PASSWORD (or $RABBITMQ_PASSWORD)")
 	c.Option.IntVarP(&connection.Timeout, "timeout", "t", 10, "TIMEOUT")
 	c.Init()
+	c.Env("user", &connection.User, "RABBITMQ_USER")
+	c.Env("password", &connection.Password, "RABBITMQ_PASSWORD")
 
 	status, err := alivenessTest(connection)
 	if err != nil {
